@@ -1,13 +1,5 @@
 # ConfigCat SDK for Elixir
 
-https://configcat.com
-
-ConfigCat SDK for Elixir provides easy integration for your application to ConfigCat.
-
-ConfigCat is a feature flag and configuration management service that lets you separate releases from deployments. You can turn your features ON/OFF using [ConfigCat Dashboard](http://app.configcat.com) even after they are deployed. ConfigCat lets you target specific groups of users based on region, email or any other custom user attribute.
-
-ConfigCat is a [hosted feature flag service](http://configcat.com). Manage feature toggles across frontend, backend, mobile, desktop apps. [Alternative to LaunchDarkly](http://configcat.com). Management app + feature flag SDKs.
-
 [![Elixir CI](https://github.com/configcat/elixir-sdk/actions/workflows/elixir-ci.yml/badge.svg?branch=main)](https://github.com/configcat/elixir-sdk/actions/workflows/elixir-ci.yml)
 [![Coverage Status](https://codecov.io/github/configcat/elixir-sdk/badge.svg?branch=main)](https://codecov.io/github/configcat/elixir-sdk?branch=main)
 [![Hex.pm](https://img.shields.io/hexpm/v/configcat.svg?style=circle)](https://hex.pm/packages/configcat)
@@ -16,8 +8,9 @@ ConfigCat is a [hosted feature flag service](http://configcat.com). Manage featu
 [![Hex.pm](https://img.shields.io/hexpm/l/configcat.svg)](https://hex.pm/packages/configcat)
 [![Last Updated](https://img.shields.io/github/last-commit/configcat/elixir-sdk.svg)](https://github.com/configcat/elixir-sdk/commits/main)
 
+ConfigCat SDK for Elixir provides easy integration for your application to [ConfigCat](https://configcat.com).
 
-# Getting Started
+## Getting started
 
 ### 1. Add `configcat` to your list of dependencies in `mix.exs`:
 
@@ -29,8 +22,8 @@ def deps do
 end
 ```
 
-### 2. Go to the <a href="https://app.configcat.com/sdkkey" target="_blank">ConfigCat Dashboard</a> to get your *SDK Key*:
-![SDK-KEY](https://raw.githubusercontent.com/ConfigCat/elixir-sdk/main/assets/readme02-3.png  "SDK-KEY")
+### 2. Go to the <a href="https://app.configcat.com/sdkkey" target="_blank">ConfigCat Dashboard</a> to get your _SDK Key_:
+![SDK-KEY](https://raw.githubusercontent.com/ConfigCat/.github/master/media/dashboard-sdk-key.png "SDK-KEY")
 
 ### 3. Add `ConfigCat` to your application Supervisor tree:
 
@@ -57,11 +50,11 @@ else
 end
 ```
 
-## Getting user specific setting values with Targeting
+## Getting user-specific setting values with targeting
 
-Using this feature, you will be able to get different setting values for different users in your application by passing a `ConfigCat.User` object to the `ConfigCat.get_value/3` function.
+This feature allows you to get different setting values for different users in your application by passing a [User Object](https://configcat.com/docs/targeting/user-object/) (`ConfigCat.User`) to the `ConfigCat.get_value/3` function.
 
-Read more about [Targeting here](https://configcat.com/docs/advanced/targeting/).
+Read more about targeting [here](https://configcat.com/docs/advanced/targeting/).
 
 ```elixir
 user = ConfigCat.User.new("#USER-IDENTIFIER#")
@@ -74,13 +67,13 @@ else
 end
 ```
 
-## Sample/Demo apps
+## Sample/demo apps
 
 - [Sample Console Apps](https://github.com/configcat/elixir-sdk/tree/main/samples)
 
-## Polling Modes
+## Polling modes
 
-The ConfigCat SDK supports 3 different polling mechanisms to acquire the setting values from ConfigCat. After latest setting values are downloaded, they are stored in the internal cache then all requests are served from there. Read more about Polling Modes and how to use them at [ConfigCat Docs](https://configcat.com/docs/sdk-reference/elixir/).
+The ConfigCat SDK supports 3 different polling strategies to fetch feature flags and settings from the ConfigCat CDN. Once the latest data is downloaded, it is stored in the cache, then the SDK uses the cached data to evaluate feature flags and settings. Read more about polling modes and how to use them at [ConfigCat Docs](https://configcat.com/docs/sdk-reference/elixir/#polling-modes).
 
 ## Need help?
 
@@ -92,6 +85,10 @@ Contributions are welcome. For more info please read the [Contribution Guideline
 
 ## About ConfigCat
 
-- [Official ConfigCat SDKs for other platforms](https://github.com/configcat)
+ConfigCat is a feature flag and configuration management service that lets you separate releases from deployments. You can turn your features ON/OFF using <a href="https://app.configcat.com" target="_blank">ConfigCat Dashboard</a> even after they are deployed. ConfigCat lets you target specific groups of users based on region, email or any other custom user attribute.
+
+ConfigCat is a <a href="https://configcat.com" target="_blank">hosted feature flag service</a>. Manage feature toggles across frontend, backend, mobile, desktop apps. <a href="https://configcat.com/launchdarkly-vs-configcat" target="_blank">Alternative to LaunchDarkly</a>. Management app + feature flag SDKs.
+
+- [Official ConfigCat SDKs for other platforms](https://github.com/configcat#-official-open-source-sdks)
 - [Documentation](https://configcat.com/docs)
 - [Blog](https://configcat.com/blog)
